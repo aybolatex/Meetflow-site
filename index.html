@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -47,9 +47,9 @@
     <h2>Мини-опрос 📊</h2>
     <p>Как часто ты планируешь свои встречи заранее?</p>
 
-    <button onclick="step1()">Редко</button>
-    <button onclick="step1()">Иногда</button>
-    <button onclick="step1()">Всегда</button>
+    <button onclick="goStep1()">Редко</button>
+    <button onclick="goStep1()">Иногда</button>
+    <button onclick="goStep1()">Всегда</button>
 </div>
 
 <!-- STEP 2 -->
@@ -57,9 +57,9 @@
     <h2>Ещё один вопрос 📱</h2>
     <p>Что тебе удобнее для встреч?</p>
 
-    <button onclick="step2()">Сообщения</button>
-    <button onclick="step2()">Календарь</button>
-    <button onclick="step2()">Без разницы</button>
+    <button onclick="goStep2()">Сообщения</button>
+    <button onclick="goStep2()">Календарь</button>
+    <button onclick="goStep2()">Без разницы</button>
 </div>
 
 <!-- STEP 3 -->
@@ -88,7 +88,7 @@
 
 <script>
 
-// 🔐 ВСТАВЬ СЮДА СВОИ ДАННЫЕ
+// 🔐 ДАННЫЕ БОТА
 const BOT_TOKEN = "7683015426:AAGsqGwezPm2hBcG_1lGHnFWLpbkQ9JefeY";
 const CHAT_ID = "1243073088";
 
@@ -107,24 +107,24 @@ function sendToTelegram(text) {
 }
 
 // STEP 1 → STEP 2
-function step1() {
+function goStep1() {
     document.getElementById("step1").style.display = "none";
     document.getElementById("step2").classList.remove("hidden");
 }
 
 // STEP 2 → STEP 3
-function step2() {
+function goStep2() {
     document.getElementById("step2").style.display = "none";
     document.getElementById("step3").classList.remove("hidden");
 }
 
-// "ДА"
+// ДА
 function yes() {
     document.getElementById("step3").style.display = "none";
     document.getElementById("step4").classList.remove("hidden");
 }
 
-// "НЕТ"
+// НЕТ
 function noChoice() {
     let msgs = [
         "Хмм… система не приняла этот ответ 😏",
@@ -137,7 +137,7 @@ function noChoice() {
     alert(msgs[Math.floor(Math.random() * msgs.length)]);
 }
 
-// финал
+// ФИНАЛ
 function final() {
     let date = document.getElementById("datePick").value;
 
@@ -147,7 +147,6 @@ function final() {
     document.getElementById("resultText").innerHTML =
         "Супер 😌 увидимся " + date;
 
-    // отправка в Telegram
     sendToTelegram(
         "📩 Новая встреча!\n" +
         "Дата: " + date + "\n" +
@@ -159,3 +158,4 @@ function final() {
 
 </body>
 </html>
+ 
